@@ -32,4 +32,9 @@ jobs:
       - run: make check
       - run: make integration
 
+
+actions/checkout@v4      → actions/checkout@v7
+actions/setup-node@v4    → actions/setup-node@v7
+actions/setup-python@v5  → actions/setup-python@v7
+
      
