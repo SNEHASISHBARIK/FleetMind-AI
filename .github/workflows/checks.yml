@@ -27,8 +27,9 @@ jobs:
       - run: |
           python -m venv ai-service/.venv
           ai-service/.venv/bin/python -m pip install -r ai-service/requirements-command.txt
+      - name: Create env files for Compose validation
+        run: touch backend/.env ai-service/.env
       - run: make check
       - run: make integration
 
-      - name: Create env files for Compose validation
-        run: touch backend/.env ai-service/.env
+     
