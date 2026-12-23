@@ -1,0 +1,536 @@
+.fm-live-dashboard {
+  display: grid;
+  gap: 17px;
+  min-width: 0;
+}
+.fm-live-dashboard .fm-dash-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.fm-dash-heading h1 {
+  margin: 0;
+  font-size: clamp(25px, 3vw, 37px);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+.fm-dash-heading p {
+  margin: 7px 0 0;
+  opacity: 0.75;
+  font-size: 14px;
+}
+.fm-dash-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fm-dash-controls label,
+.fm-dash-track-select label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.fm-live-dashboard select {
+  font: inherit;
+  color: inherit;
+  background: rgba(126, 151, 192, 0.1);
+  border: 1px solid rgba(126, 151, 192, 0.23);
+  border-radius: 10px;
+  padding: 10px;
+  max-width: 100%;
+}
+.fm-dash-live {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  padding: 8px 11px;
+  border-radius: 30px;
+  font-size: 12px;
+  background: rgba(52, 167, 135, 0.13);
+}
+.fm-dash-note {
+  display: block;
+  font-size: 12px;
+  line-height: 1.55;
+  opacity: 0.75;
+  margin: 5px 0;
+}
+.fm-dash-error {
+  font-size: 13px;
+  color: #a82c38;
+  padding: 11px 13px;
+  background: rgba(228, 95, 110, 0.1);
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+.fm-dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.fm-dash-metric {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+.fm-dash-metric > strong {
+  font-size: clamp(20px, 2.1vw, 31px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.fm-dash-metric small {
+  font-size: 12px;
+  line-height: 1.35;
+  opacity: 0.78;
+}
+.fm-dash-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  color: #4b7ce5;
+  background: rgba(78, 129, 224, 0.13);
+}
+.fm-dash-icon.violet {
+  color: #8965d5;
+  background: rgba(144, 105, 217, 0.14);
+}
+.fm-dash-icon.orange {
+  color: #b17b20;
+  background: rgba(222, 168, 63, 0.15);
+}
+.fm-dash-icon.green {
+  color: #13866c;
+  background: rgba(43, 169, 143, 0.14);
+}
+.fm-dash-metric-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+.fm-live-dashboard a {
+  color: inherit;
+  text-decoration: none;
+}
+.fm-live-dashboard a:hover {
+  text-decoration: underline;
+}
+.fm-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  align-items: start;
+}
+.fm-dash-grid.wide {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+.fm-dash-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+.fm-dash-panel-head h2 {
+  font-size: 17px;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.fm-dash-panel-head small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 5px;
+}
+.fm-dash-panel-head a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #477bd1;
+}
+.fm-dash-track-select {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.fm-dash-track-select label {
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1;
+}
+.fm-dash-track-select select {
+  width: min(100%, 340px);
+  min-width: 0;
+}
+.fm-dash-track-select > span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.fm-dash-map-card .fm-track-mapbox,
+.fm-dash-map-card .fm-tracking-plot {
+  height: 320px;
+}
+.fm-dash-map-card .fm-track-map-toolbar button {
+  font-size: 12px;
+  padding: 5px 8px;
+  width: auto;
+}
+.fm-dash-map-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 13px;
+}
+.fm-dash-map-info > div {
+  display: grid;
+  gap: 5px;
+}
+.fm-dash-map-info small,
+.fm-dash-route small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.fm-dash-empty {
+  min-height: 85px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  opacity: 0.75;
+  font-size: 13px;
+  padding: 12px;
+  line-height: 1.5;
+}
+.fm-dash-status {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  background: rgba(130, 150, 175, 0.14);
+  font-size: 11px;
+  border-radius: 20px;
+  padding: 5px 9px;
+  line-height: 1.2;
+}
+.fm-dash-status[data-status='DELIVERED'],
+.fm-dash-status[data-status='SUCCEEDED'] {
+  color: #137c64;
+  background: rgba(37, 168, 137, 0.15);
+}
+.fm-dash-status[data-status='DELAYED'],
+.fm-dash-status[data-status='FAILED'] {
+  color: #a52b43;
+  background: rgba(218, 77, 106, 0.15);
+}
+.fm-dash-status[data-status='IN_TRANSIT'],
+.fm-dash-status[data-status='ASSIGNED'] {
+  color: #426ebc;
+  background: rgba(70, 122, 219, 0.13);
+}
+.fm-dash-status[data-status='PENDING'] {
+  color: #a77322;
+  background: rgba(221, 167, 70, 0.13);
+}
+.fm-dash-alerts {
+  display: grid;
+  gap: 9px;
+}
+.fm-dash-alerts > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid rgba(126, 151, 192, 0.17);
+  border-radius: 12px;
+  padding: 13px 12px;
+  background: rgba(126, 151, 192, 0.065);
+}
+.fm-dash-alerts > a > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.fm-dash-alerts strong {
+  font-size: 21px;
+}
+.fm-dash-alerts strong[data-severity='warning'] {
+  color: #b57d22;
+}
+.fm-dash-overdue {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.fm-dash-overdue a {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(126, 151, 192, 0.18);
+}
+.fm-dash-overdue small {
+  opacity: 0.75;
+}
+.fm-dash-legend {
+  display: flex;
+  gap: 14px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.fm-dash-legend span,
+.fm-dash-distribution span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.fm-dash-legend i,
+.fm-dash-distribution i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.fm-dash-chart-scroll {
+  overflow-x: auto;
+}
+.fm-dash-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 190px;
+  gap: 3px;
+  margin: 12px 0 6px;
+}
+.fm-dash-day {
+  flex: 1;
+  min-width: 6px;
+  display: grid;
+  grid-template-rows: 1fr 15px;
+  height: 100%;
+  gap: 5px;
+  position: relative;
+}
+.fm-dash-day > div {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  border-bottom: 1px solid rgba(126, 151, 192, 0.22);
+  height: 100%;
+}
+.fm-dash-day i {
+  display: block;
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  min-width: 0;
+}
+.fm-dash-day small {
+  font-size: 10px;
+  opacity: 0.66;
+  white-space: nowrap;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.fm-dash-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 9px 0;
+}
+.fm-dash-mini-grid > div {
+  display: grid;
+  gap: 6px;
+  padding: 9px;
+  border-radius: 10px;
+  background: rgba(126, 151, 192, 0.09);
+}
+.fm-dash-mini-grid small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.fm-dash-mini-grid strong {
+  font-size: 21px;
+}
+.fm-dash-stack {
+  display: flex;
+  border-radius: 9px;
+  overflow: hidden;
+  height: 13px;
+  background: rgba(126, 151, 192, 0.13);
+  margin: 22px 0;
+}
+.fm-dash-stack i {
+  display: block;
+  height: 100%;
+}
+.fm-dash-distribution {
+  display: grid;
+  gap: 13px;
+}
+.fm-dash-distribution > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.fm-dash-distribution small {
+  font-size: 11px;
+  opacity: 0.68;
+  margin-left: 5px;
+}
+.fm-dash-table-scroll {
+  overflow-x: auto;
+}
+.fm-dash-table-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 660px;
+}
+.fm-dash-table-scroll th,
+.fm-dash-table-scroll td {
+  padding: 13px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(126, 151, 192, 0.18);
+  font-size: 13px;
+}
+.fm-dash-table-scroll th {
+  font-size: 12px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.fm-dash-table-scroll td:first-child a {
+  font-weight: 650;
+}
+.fm-dash-agent {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(126, 151, 192, 0.19);
+}
+.fm-dash-agent:last-child {
+  border-bottom: none;
+}
+.fm-dash-agent-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.fm-dash-ai-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fm-dash-ai-title svg {
+  color: #6688e9;
+}
+.fm-dash-agent small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.72;
+  margin: 5px 0 0;
+}
+.fm-dash-agent p {
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 8px 0 0;
+}
+.fm-dash-cost {
+  display: grid;
+  gap: 8px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(126, 151, 192, 0.18);
+  font-size: 13px;
+}
+.fm-dash-cost > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.fm-dash-cost small,
+.fm-dash-cost span {
+  opacity: 0.75;
+}
+.fm-dash-route {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.fm-dash-route > div {
+  display: grid;
+  gap: 5px;
+  min-width: 100px;
+  flex: 1;
+}
+.fm-dash-route > div:first-of-type {
+  flex: 2;
+  min-width: 200px;
+}
+.fm-dash-route svg {
+  color: #6688e9;
+}
+.fm-dash-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  opacity: 0.73;
+}
+@media (max-width: 1450px) {
+  .fm-dash-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .fm-dash-grid,
+  .fm-dash-grid.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 580px) {
+  .fm-dash-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fm-dash-controls {
+    width: 100%;
+  }
+  .fm-dash-map-card .fm-track-mapbox,
+  .fm-dash-map-card .fm-tracking-plot {
+    height: 260px;
+  }
+  .fm-dash-chart {
+    height: 150px;
+  }
+  .fm-dash-mini-grid {
+    grid-template-columns: 1fr;
+  }
+  .fm-dash-mini-grid > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

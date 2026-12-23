@@ -1,0 +1,224 @@
+.fm-auth {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px;
+  color: var(--ink);
+}
+.fm-auth-hero {
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  border-radius: 28px;
+  background: var(--blue);
+  color: white;
+  box-shadow: var(--shadow);
+}
+.fm-auth-hero h1 {
+  font-size: clamp(32px, 4vw, 60px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.fm-auth-hero p,
+.fm-auth-hero small {
+  color: #f0f5ff;
+}
+.fm-auth-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.fm-auth-card {
+  min-width: 0;
+  padding: 36px;
+  display: grid;
+  gap: 16px;
+}
+.fm-auth-card form,
+.fm-auth-card label {
+  display: grid;
+  gap: 9px;
+}
+.fm-auth-card form {
+  gap: 16px;
+}
+.fm-auth-card input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--glass);
+  color: var(--ink);
+}
+.fm-auth-password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fm-auth-password button {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+}
+.fm-auth-primary,
+.fm-auth-demo {
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  font-weight: 700;
+}
+.fm-auth-primary {
+  background: var(--blue);
+  color: white;
+}
+.fm-auth-demo {
+  background: var(--glass);
+  color: var(--ink);
+}
+.fm-auth-card a {
+  color: #3979ed;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .fm-auth {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+  .fm-auth-hero {
+    min-height: 0;
+    padding: 22px;
+    gap: 20px;
+  }
+  .fm-auth-hero h1 {
+    font-size: 32px;
+  }
+  .fm-auth-feature {
+    display: none;
+  }
+  .fm-auth-card {
+    padding: 22px;
+  }
+}
+.fm-recovery .fm-auth-card {
+  padding: clamp(20px, 3vw, 32px);
+  gap: 12px;
+}
+.fm-recovery-success {
+  display: grid;
+  gap: 8px;
+}
+.fm-recovery-success svg {
+  color: var(--positive);
+}
+.fm-captcha {
+  display: grid;
+  gap: 5px;
+}
+.fm-captcha-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 8px;
+}
+#captcha-question {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  color: #153a76;
+  border-radius: 12px;
+  background: repeating-linear-gradient(-40deg, #dceaff 0 6px, #d2e3fa 6px 8px);
+  font:
+    bold clamp(15px, 2vw, 20px) ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+.fm-auth-card .fm-captcha-row input {
+  padding: 10px 12px;
+  font-size: 16px;
+}
+.fm-captcha-row button,
+.fm-recovery .fm-auth-password button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+.fm-captcha-row button:hover,
+.fm-recovery .fm-auth-password button:hover {
+  background: #7299d52b;
+}
+.fm-recovery .fm-auth-card form {
+  gap: 12px;
+}
+.fm-recovery .fm-auth-card label,
+.fm-recovery-password {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+}
+.fm-recovery .fm-auth-card input {
+  padding: 10px 12px;
+  font-size: 16px;
+}
+.fm-recovery .fm-auth-password {
+  position: relative;
+}
+.fm-recovery .fm-auth-password input {
+  padding-right: 44px;
+}
+.fm-recovery .fm-auth-password button {
+  position: absolute;
+  right: 4px;
+}
+.fm-recovery .fm-auth-primary {
+  background: #235bc5;
+}
+.fm-recovery .fm-auth-card a {
+  color: #235bc5;
+}
+:root[data-theme='dark'] .fm-recovery .fm-auth-card a {
+  color: #a8ceff;
+}
+@media (max-width: 760px) {
+  .fm-recovery {
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fm-recovery .fm-auth-hero {
+    padding: 10px 16px;
+    border-radius: 18px;
+  }
+  .fm-recovery .fm-auth-hero > :not(.brand) {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .fm-auth {
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 1.2fr);
+    gap: 20px;
+    padding: 20px;
+  }
+  .fm-auth-hero {
+    padding: 26px;
+  }
+}
+@media (max-width: 380px) {
+  .fm-captcha-row {
+    grid-template-columns: minmax(0, 1fr) 38px;
+  }
+  #captcha-question {
+    grid-column: 1 / -1;
+  }
+}

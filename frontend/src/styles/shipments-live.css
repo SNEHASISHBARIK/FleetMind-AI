@@ -1,0 +1,164 @@
+.shipment-live .shipment-live-stats {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.shipment-live .vehicle-status[data-status='PENDING'] {
+  background: #f5ba4428;
+  color: #9a6700;
+}
+.shipment-live .vehicle-status[data-status='ASSIGNED'] {
+  background: #9f81f62a;
+  color: #7353bc;
+}
+.shipment-live .vehicle-status[data-status='IN_TRANSIT'] {
+  background: #4d83eb25;
+  color: #3979ed;
+}
+.shipment-live .vehicle-status[data-status='DELAYED'] {
+  background: #f59e0b25;
+  color: #a16207;
+}
+.shipment-live .vehicle-status[data-status='DELIVERED'] {
+  background: #22c55e25;
+  color: #15803d;
+}
+.shipment-live .vehicle-status[data-status='CANCELLED'] {
+  background: #94a3b825;
+  color: var(--muted);
+}
+.shipment-live .vehicle-table a,
+.shipment-live-fields a,
+.shipment-back {
+  color: var(--ink);
+}
+.shipment-live .shipment-live-form {
+  max-height: 90vh;
+  overflow: auto;
+}
+.shipment-live-form label,
+.shipment-live-form input {
+  min-width: 0;
+}
+.shipment-type {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: #8da9d21a;
+}
+.shipment-type button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.shipment-type button[aria-pressed='true'] {
+  background: var(--glass);
+  border-color: var(--edge);
+  color: var(--ink);
+  box-shadow: 0 2px 6px #243f6e21;
+}
+.shipment-type button[aria-pressed='true'] svg {
+  color: #5287ef;
+}
+.shipment-type button:focus-visible {
+  outline: 2px solid #5287ef;
+  outline-offset: 1px;
+}
+.shipment-live-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.shipment-live-grid h2,
+.shipment-back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.shipment-live-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+.shipment-live-fields dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.shipment-live-fields dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.shipment-live-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.shipment-cancel {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  color: #b42318;
+  background: var(--glass);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.shipment-live-timeline {
+  list-style: none;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--edge);
+}
+.shipment-live-timeline li {
+  padding: 8px 0 16px;
+  position: relative;
+}
+.shipment-live-timeline li::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  position: absolute;
+  left: -22px;
+  top: 12px;
+  border-radius: 50%;
+  background: #5689d9;
+}
+.shipment-live-timeline p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+.shipment-live-timeline small {
+  color: var(--muted);
+}
+.shipment-live .vehicle-form textarea {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--glass);
+  color: var(--ink);
+  font: inherit;
+  width: 100%;
+}
+@media (max-width: 1350px) {
+  .shipment-live .shipment-live-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .shipment-live-grid {
+    grid-template-columns: 1fr;
+  }
+  .shipment-live .shipment-live-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,92 @@
+.fm-tracking-connection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.fm-tracking-schematic {
+  height: 420px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #dce9df, #a7d4d0);
+}
+.fm-tracking-schematic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(35deg, transparent 0 46px, #ffffff82 46px 50px, transparent 50px 94px),
+    repeating-linear-gradient(100deg, transparent 0 68px, #ffffff82 68px 72px);
+}
+.fm-tracking-route-line {
+  position: absolute;
+  left: 12%;
+  top: 24%;
+  width: 76%;
+  height: 52%;
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 3px),
+    #3979ed calc(50% - 3px),
+    #3979ed calc(50% + 3px),
+    transparent calc(50% + 3px)
+  );
+  transform: scaleY(-1);
+}
+.fm-tracking-start,
+.fm-tracking-end {
+  position: absolute;
+  background: #fff;
+  color: #233b55;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: 0 3px 15px #233b5522;
+}
+.fm-tracking-start {
+  left: 4%;
+  top: 82%;
+}
+.fm-tracking-end {
+  right: 4%;
+  top: 12%;
+}
+.fm-tracking-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #3979ed;
+  color: #fff;
+  border: 3px solid #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 18px #233b5566;
+  transition:
+    left 0.35s,
+    top 0.35s;
+}
+.fm-tracking-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.fm-tracking-details dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.fm-tracking-details dd {
+  font-weight: 600;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .fm-tracking-schematic,
+  .tracking-mapbox {
+    height: 300px;
+  }
+}

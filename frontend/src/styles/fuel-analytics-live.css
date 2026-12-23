@@ -1,0 +1,83 @@
+.fm-fuel-page label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.fm-fuel-page input,
+.fm-fuel-page select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(105, 135, 175, 0.3);
+  border-radius: 10px;
+  background: rgba(115, 140, 180, 0.1);
+  color: inherit;
+  font: inherit;
+  box-sizing: border-box;
+}
+.fm-fuel-picker,
+.fm-fuel-form {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.fm-fuel-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+.fm-fuel-filters .fm-fuel-picker {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.fm-fuel-form {
+  max-width: 640px;
+}
+.fm-fuel-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.fm-fuel-form .fm-la-quality {
+  margin: 0;
+}
+.fm-fuel-form .fm-la-quality > strong {
+  font-size: 1.4rem;
+}
+.fm-fuel-currency {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(115, 140, 180, 0.2);
+}
+.fm-fuel-currency > div {
+  display: grid;
+  gap: 4px;
+}
+.fm-fuel-currency > div:last-child {
+  text-align: right;
+}
+.fm-fuel-row-actions {
+  display: flex;
+  gap: 8px;
+}
+.fm-fuel-success {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(34, 165, 141, 0.12);
+  color: inherit;
+}
+.fm-fuel-page .fm-la-metric strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .fm-fuel-filters,
+  .fm-fuel-filters .fm-fuel-picker,
+  .fm-fuel-fields {
+    grid-template-columns: 1fr;
+  }
+}

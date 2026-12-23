@@ -1,0 +1,10 @@
+# Local Prisma artifacts. Keep the schema, seed and migration history.
+/.prisma/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local Swift helper build output
+/.build/
+/.swiftpm/

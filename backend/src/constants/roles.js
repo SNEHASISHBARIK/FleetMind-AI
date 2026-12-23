@@ -1,0 +1,8 @@
+export const ROLES = Object.freeze({
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MANAGER: 'MANAGER',
+  DISPATCHER: 'DISPATCHER',
+  DRIVER: 'DRIVER',
+  VIEWER: 'VIEWER',
+});

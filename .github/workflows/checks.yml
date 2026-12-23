@@ -1,0 +1,31 @@
+name: FleetMind checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      POSTGRES_PASSWORD: ci_config_validation_only
+      DATABASE_URL: postgresql://fleetmind:ci_config_validation_only@127.0.0.1:5432/fleetmind
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm ci --prefix frontend
+      - run: npm ci --prefix backend
+      - run: npm --prefix backend run db:generate
+      - run: |
+          python -m venv ai-service/.venv
+          ai-service/.venv/bin/python -m pip install -r ai-service/requirements-command.txt
+      - run: make check
+      - run: make integration

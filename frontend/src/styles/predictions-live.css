@@ -1,0 +1,225 @@
+.fm-pred-page {
+  display: grid;
+  gap: 16px;
+}
+.fm-pred-page h1,
+.fm-pred-page h2,
+.fm-pred-page h3,
+.fm-pred-page p {
+  margin: 0;
+}
+.fm-pred-page h3 {
+  font-size: 1.04rem;
+}
+.fm-pred-page small {
+  opacity: 0.78;
+  line-height: 1.5;
+}
+.fm-pred-header-actions,
+.fm-pred-result-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fm-pred-result-heading > div {
+  min-width: 0;
+}
+.fm-pred-method {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(87, 137, 211, 0.12);
+  border: 1px solid rgba(87, 137, 211, 0.15);
+  border-radius: 18px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  max-width: 100%;
+}
+.fm-pred-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.fm-pred-stat-grid > * {
+  display: grid;
+  gap: 7px;
+}
+.fm-pred-stat-grid h2 {
+  font-size: 1.8rem;
+}
+.fm-pred-config {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.fm-pred-types {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.fm-pred-types button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  border: 1px solid rgba(115, 140, 180, 0.18);
+  border-radius: 14px;
+  padding: 12px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.fm-pred-types button.selected {
+  border-color: #74a5f2;
+  background: rgba(89, 143, 240, 0.11);
+}
+.fm-pred-types button small,
+.fm-pred-types button strong {
+  display: block;
+}
+.fm-pred-form {
+  display: grid;
+  gap: 12px;
+}
+.fm-pred-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.fm-pred-form select,
+.fm-pred-form input {
+  width: 100%;
+  min-width: 0;
+  background: rgba(115, 140, 180, 0.09);
+  border: 1px solid rgba(115, 140, 180, 0.28);
+  border-radius: 10px;
+  padding: 12px;
+  color: inherit;
+  font: inherit;
+}
+.fm-pred-form select option {
+  color: #172235;
+  background: #f1f5fb;
+}
+.fm-pred-run {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.fm-pred-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.fm-pred-empty {
+  min-height: 270px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px;
+  opacity: 0.72;
+}
+.fm-pred-result {
+  margin-top: 15px;
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.fm-pred-score {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(85, 137, 240, 0.09);
+}
+.fm-pred-score strong {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.fm-pred-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+.fm-pred-metrics > div {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid rgba(115, 140, 180, 0.2);
+  border-radius: 12px;
+}
+.fm-pred-metrics strong {
+  font-size: 0.92rem;
+}
+.fm-pred-result ul {
+  padding-left: 20px;
+  margin: 0;
+  display: grid;
+  gap: 7px;
+  font-size: 0.88rem;
+}
+.fm-pred-model {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(115, 140, 180, 0.09);
+  font-size: 0.86rem;
+}
+.fm-pred-history details {
+  border-bottom: 1px solid rgba(115, 140, 180, 0.18);
+  padding: 12px 0;
+}
+.fm-pred-history summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+.fm-pred-history summary strong,
+.fm-pred-history summary small {
+  display: block;
+}
+.fm-pred-history summary:before {
+  content: '+';
+  margin-right: 4px;
+}
+.fm-pred-history details[open] summary:before {
+  content: '−';
+}
+.fm-pred-history summary > span:first-of-type {
+  flex: 1;
+}
+.fm-pred-result-heading small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.fm-pred-history details > .fm-pred-result {
+  padding: 12px;
+  background: rgba(115, 140, 180, 0.05);
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  .fm-pred-config {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .fm-pred-stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .fm-pred-history summary {
+    flex-wrap: wrap;
+  }
+}

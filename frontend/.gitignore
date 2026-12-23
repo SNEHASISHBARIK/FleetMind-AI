@@ -1,0 +1,17 @@
+# Shared dependency, environment and build rules live in the root .gitignore.
+# Vite and local frontend overrides
+.vite/
+.vite-temp/
+dist-ssr/
+*.local
+
+# Browser test output
+playwright-report/
+test-results/
+
+# Visual Studio workspace files
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

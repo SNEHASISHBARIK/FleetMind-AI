@@ -1,0 +1,21 @@
+.driver-page .vehicle-status[data-status='ON_DUTY'] {
+  background: #5485ef22;
+  color: #3979ed;
+}
+.driver-page .vehicle-status[data-status='ON_LEAVE'] {
+  background: #f4b45430;
+  color: var(--ink);
+}
+.driver-page .vehicle-status[data-status='INACTIVE'] {
+  background: #94a3b825;
+  color: var(--muted);
+}
+.driver-live-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.driver-page .vehicle-table a {
+  color: var(--ink);
+}

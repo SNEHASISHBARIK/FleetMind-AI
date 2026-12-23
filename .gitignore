@@ -1,0 +1,86 @@
+# Local configuration and credentials
+.env
+.env.*
+*.env
+!.env.example
+.fleetmind-ai/
+.aws/
+*.key
+*.pem
+*.p12
+*.pfx
+.npmrc
+.pypirc
+
+# Dependency folders and generated output
+node_modules/
+.npm/
+.pnpm-store/
+dist/
+build/
+generated/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Python environments and caches, including root scripts
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Tests and runtime logs
+coverage/
+.nyc_output/
+.coverage
+.coverage.*
+htmlcov/
+logs/
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local backups and data. Keep Prisma's SQL migrations.
+backups/
+ui-backup.*/
+*.backup
+*.bak
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.sqlite*-wal
+*.sqlite*-shm
+/pgdata/
+/redis-data/
+dump.rdb
+appendonlydir/
+
+# Generated model files
+*.pkl
+*.joblib
+
+# Local Terraform state and inputs
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+**/.vscode/*
+!**/.vscode/extensions.json
+*.swp
+*.swo
+*~

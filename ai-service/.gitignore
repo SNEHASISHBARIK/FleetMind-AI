@@ -1,0 +1,6 @@
+# Shared Python environments, bytecode and cache rules live in the root .gitignore.
+.ipynb_checkpoints/
+.tox/
+.nox/
+*.egg-info/
+.eggs/

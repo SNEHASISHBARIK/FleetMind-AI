@@ -1,0 +1,85 @@
+.tracking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.tracking-map {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #dce9df;
+}
+.tracking-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tracking-mapbox {
+  height: 420px;
+  width: 100%;
+}
+.tracking-label {
+  position: absolute;
+  bottom: 28px;
+  left: 10px;
+  background: white;
+  color: #233b55;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  pointer-events: none;
+}
+.tracking-empty {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+}
+.tracking-select {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0;
+}
+.tracking-select select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--glass);
+  color: var(--ink);
+}
+.tracking-progress {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0;
+}
+.tracking-progress strong {
+  font-size: 28px;
+}
+.tracking-progress progress {
+  width: 100%;
+  accent-color: #3979ed;
+}
+.tracking-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.tracking-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.tracking-page .card p {
+  overflow-wrap: anywhere;
+}
+.tracking-page .vehicle-table td {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .tracking-grid {
+    grid-template-columns: 1fr;
+  }
+}

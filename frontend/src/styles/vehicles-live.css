@@ -1,0 +1,62 @@
+.vehicle-stats.vehicle-live-stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.vehicle-status[data-status='IN_TRANSIT'] {
+  background: #5485ef22;
+  color: #3979ed;
+}
+.vehicle-status[data-status='MAINTENANCE'] {
+  background: #f4b45430;
+  color: var(--ink);
+}
+.vehicle-status[data-status='INACTIVE'] {
+  background: #94a3b825;
+  color: var(--muted);
+}
+.vehicle-live-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+.vehicle-live-error {
+  font-size: 13px;
+  color: #b42318;
+  overflow-wrap: anywhere;
+}
+.vehicle-live-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+  font-size: 13px;
+}
+.vehicle-live-pagination select {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 6px;
+  background: var(--glass);
+  color: var(--ink);
+}
+.vehicle-page button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.vehicle-empty {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+.vehicle-form .vehicle-live-note {
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  .vehicle-stats.vehicle-live-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .vehicle-stats.vehicle-live-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

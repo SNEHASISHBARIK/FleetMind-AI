@@ -1,0 +1,128 @@
+.fm-setting-page h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fm-set-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fm-set-form {
+  display: grid;
+  gap: 14px;
+}
+.fm-set-form label,
+.fm-set-member-form label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.fm-set-form input,
+.fm-set-form select,
+.fm-set-member-form select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(105, 135, 175, 0.28);
+  background: rgba(115, 140, 180, 0.1);
+  color: inherit;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 400;
+}
+.fm-set-form input:read-only {
+  opacity: 0.75;
+}
+.fm-set-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+}
+.fm-set-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fm-set-org {
+  grid-template-columns: 2fr 1.2fr 1fr;
+}
+.fm-set-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.fm-set-preview > div,
+.fm-set-member-form {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(82, 125, 228, 0.07);
+  border: 1px solid rgba(100, 116, 139, 0.15);
+}
+.fm-set-preview > div {
+  display: grid;
+  gap: 7px;
+}
+.fm-set-preview small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fm-set-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin: 0;
+}
+.fm-set-dl dt {
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+.fm-set-dl dd {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+.fm-set-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 12px;
+  background: rgba(100, 116, 139, 0.12);
+  font-size: 0.75rem;
+}
+.fm-set-status[data-active='true'] {
+  background: rgba(16, 185, 129, 0.13);
+  color: #0e996c;
+  font-weight: 600;
+}
+.fm-set-member-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.fm-set-member-form .vehicle-primary {
+  justify-self: start;
+}
+.fm-set-success {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  margin: 0 0 10px;
+  color: inherit;
+}
+@media (max-width: 900px) {
+  .fm-set-grid,
+  .fm-set-org {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .fm-set-fields,
+  .fm-set-preview,
+  .fm-set-dl {
+    grid-template-columns: 1fr;
+  }
+}

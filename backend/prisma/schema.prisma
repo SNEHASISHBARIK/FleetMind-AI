@@ -1,0 +1,567 @@
+// FleetMind AI — PostgreSQL data model (Prisma 7)
+generator client {
+  provider               = "prisma-client"
+  output                 = "../generated/prisma"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+  previewFeatures        = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MANAGER
+  DISPATCHER
+  DRIVER
+  VIEWER
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  IN_TRANSIT
+  MAINTENANCE
+  INACTIVE
+}
+
+enum DriverStatus {
+  AVAILABLE
+  ON_DUTY
+  ON_LEAVE
+  INACTIVE
+}
+
+enum ShipmentStatus {
+  PENDING
+  ASSIGNED
+  IN_TRANSIT
+  DELIVERED
+  DELAYED
+  CANCELLED
+}
+
+enum RouteStatus {
+  DRAFT
+  PLANNED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum ExpenseCategory {
+  FUEL
+  MAINTENANCE
+  TOLL
+  SALARY
+  INSURANCE
+  OTHER
+}
+
+enum MaintenanceStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum RunStatus {
+  QUEUED
+  RUNNING
+  AWAITING_APPROVAL
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum PredictionKind {
+  DELIVERY_DELAY
+  FUEL_CONSUMPTION
+  MAINTENANCE_RISK
+  ROUTE_OPTIMIZATION
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum NotificationSeverity {
+  INFO
+  SUCCESS
+  WARNING
+  ERROR
+}
+
+model User {
+  id                  String               @id @default(uuid()) @db.Uuid
+  email               String               @unique @db.VarChar(254)
+  name                String               @db.VarChar(150)
+  passwordHash        String
+  isActive            Boolean              @default(true)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  refreshTokens       RefreshToken[]
+  organizationMembers OrganizationMember[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@map("refresh_tokens")
+}
+
+model Organization {
+  id                  String                @id @default(uuid()) @db.Uuid
+  name                String                @db.VarChar(150)
+  slug                String                @unique @db.VarChar(100)
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  organizationMembers OrganizationMember[]
+  settings            OrganizationSettings?
+  vehicles            Vehicle[]
+  drivers             Driver[]
+  vehicleAssignments  VehicleAssignment[]
+  shipments           Shipment[]
+  shipmentEvents      ShipmentEvent[]
+  trackingEvents      TrackingEvent[]
+  routePlans          RoutePlan[]
+  routeStops          RouteStop[]
+  fuelRecords         FuelRecord[]
+  expenses            Expense[]
+  maintenanceRecords  MaintenanceRecord[]
+  workflowRuns        WorkflowRun[]
+  agentRuns           AgentRun[]
+  predictions         Prediction[]
+  approvals           Approval[]
+  notifications       Notification[]
+  auditLogs           AuditLog[]
+  reports             Report[]
+
+  @@map("organizations")
+}
+
+model OrganizationMember {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String         @db.Uuid
+  userId         String         @db.Uuid
+  role           MemberRole     @default(VIEWER)
+  isActive       Boolean        @default(true)
+  joinedAt       DateTime       @default(now())
+  user           User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  approvals      Approval[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+  reports        Report[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@map("organization_members")
+}
+
+model OrganizationSettings {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  timezone       String       @default("Asia/Kolkata")
+  currency       String       @default("INR") @db.VarChar(3)
+  preferences    Json         @default("{}")
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId])
+  @@map("organization_settings")
+}
+
+model Vehicle {
+  id                 String              @id @default(uuid()) @db.Uuid
+  organizationId     String              @db.Uuid
+  registrationNumber String              @db.VarChar(40)
+  name               String
+  vehicleType        String
+  status             VehicleStatus       @default(AVAILABLE)
+  capacityKg         Decimal?            @db.Decimal(12, 2)
+  passengerSeats     Int?                @db.SmallInt
+  odometerKm         Decimal             @default(0) @db.Decimal(12, 2)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  organization       Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  vehicleAssignments VehicleAssignment[]
+  shipments          Shipment[]
+  trackingEvents     TrackingEvent[]
+  routePlans         RoutePlan[]
+  fuelRecords        FuelRecord[]
+  expenses           Expense[]
+  maintenanceRecords MaintenanceRecord[]
+  predictions        Prediction[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, registrationNumber])
+  @@index([organizationId, status])
+  @@map("vehicles")
+}
+
+model Driver {
+  id                 String              @id @default(uuid()) @db.Uuid
+  organizationId     String              @db.Uuid
+  name               String
+  phone              String?
+  licenseNumber      String              @db.VarChar(80)
+  licenseExpiresAt   DateTime?
+  status             DriverStatus        @default(AVAILABLE)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  organization       Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  vehicleAssignments VehicleAssignment[]
+  shipments          Shipment[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, licenseNumber])
+  @@index([organizationId, status])
+  @@map("drivers")
+}
+
+model VehicleAssignment {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  vehicleId      String       @db.Uuid
+  driverId       String       @db.Uuid
+  startedAt      DateTime     @default(now())
+  endedAt        DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  vehicle        Vehicle      @relation(fields: [organizationId, vehicleId], references: [organizationId, id], onDelete: Restrict)
+  driver         Driver       @relation(fields: [organizationId, driverId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, driverId], map: "vehicle_assignment_active_driver_key", where: raw("\"endedAt\" IS NULL"))
+  @@unique([organizationId, vehicleId], map: "vehicle_assignment_active_vehicle_key", where: raw("\"endedAt\" IS NULL"))
+  @@index([organizationId, vehicleId, endedAt])
+  @@index([organizationId, driverId, endedAt])
+  @@map("vehicle_assignments")
+}
+
+model Shipment {
+  id                  String          @id @default(uuid()) @db.Uuid
+  organizationId      String          @db.Uuid
+  reference           String          @db.VarChar(80)
+  customerName        String
+  cargoDescription    String?         @db.VarChar(200)
+  origin              String
+  destination         String
+  vehicleId           String?         @db.Uuid
+  driverId            String?         @db.Uuid
+  status              ShipmentStatus  @default(PENDING)
+  weightKg            Decimal?        @db.Decimal(12, 2)
+  /// A count identifies a passenger trip. Customer and scheduled date hold the lead and trip date.
+  passengerCount      Int?            @db.SmallInt
+  scheduledDeliveryAt DateTime?
+  deliveredAt         DateTime?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  organization        Organization    @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  vehicle             Vehicle?        @relation(fields: [organizationId, vehicleId], references: [organizationId, id], onDelete: Restrict)
+  driver              Driver?         @relation(fields: [organizationId, driverId], references: [organizationId, id], onDelete: Restrict)
+  shipmentEvents      ShipmentEvent[]
+  routePlans          RoutePlan[]
+  predictions         Prediction[]
+  trackingEvents      TrackingEvent[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, reference])
+  @@unique([organizationId, driverId], map: "shipment_active_driver_key", where: raw("\"status\" IN ('ASSIGNED', 'IN_TRANSIT', 'DELAYED') AND \"driverId\" IS NOT NULL"))
+  @@unique([organizationId, vehicleId], map: "shipment_active_vehicle_key", where: raw("\"status\" IN ('ASSIGNED', 'IN_TRANSIT', 'DELAYED') AND \"vehicleId\" IS NOT NULL"))
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, vehicleId])
+  @@index([organizationId, driverId])
+  @@map("shipments")
+}
+
+model ShipmentEvent {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String         @db.Uuid
+  shipmentId     String         @db.Uuid
+  status         ShipmentStatus
+  description    String?
+  occurredAt     DateTime       @default(now())
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  shipment       Shipment       @relation(fields: [organizationId, shipmentId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, shipmentId, occurredAt])
+  @@map("shipment_events")
+}
+
+model TrackingEvent {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  vehicleId      String       @db.Uuid
+  latitude       Decimal      @db.Decimal(9, 6)
+  longitude      Decimal      @db.Decimal(9, 6)
+  speedKph       Decimal?     @db.Decimal(8, 2)
+  recordedAt     DateTime     @default(now())
+  receivedAt     DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  vehicle        Vehicle      @relation(fields: [organizationId, vehicleId], references: [organizationId, id], onDelete: Restrict)
+  shipmentId     String?      @db.Uuid
+  source         String       @default("UNKNOWN") @db.VarChar(20)
+  shipment       Shipment?    @relation(fields: [organizationId, shipmentId], references: [organizationId, id], onDelete: Restrict, map: "tracking_events_shipment_fk")
+
+  @@unique([organizationId, id])
+  @@index([organizationId, vehicleId, recordedAt])
+  @@index([organizationId, shipmentId, recordedAt], map: "tracking_events_shipment_history_idx")
+  @@map("tracking_events")
+}
+
+model RoutePlan {
+  id              String       @id @default(uuid()) @db.Uuid
+  organizationId  String       @db.Uuid
+  shipmentId      String?      @db.Uuid
+  vehicleId       String?      @db.Uuid
+  name            String
+  status          RouteStatus  @default(DRAFT)
+  distanceKm      Decimal?     @db.Decimal(12, 2)
+  durationMinutes Int?
+  geometry        Json?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  shipment        Shipment?    @relation(fields: [organizationId, shipmentId], references: [organizationId, id], onDelete: Restrict)
+  vehicle         Vehicle?     @relation(fields: [organizationId, vehicleId], references: [organizationId, id], onDelete: Restrict)
+  routeStops      RouteStop[]
+
+  @@unique([organizationId, id])
+  @@index([organizationId, status])
+  @@index([organizationId, shipmentId])
+  @@index([organizationId, vehicleId])
+  @@map("route_plans")
+}
+
+model RouteStop {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  routePlanId    String       @db.Uuid
+  position       Int
+  address        String
+  latitude       Decimal?     @db.Decimal(9, 6)
+  longitude      Decimal?     @db.Decimal(9, 6)
+  plannedAt      DateTime?
+  arrivedAt      DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  routePlan      RoutePlan    @relation(fields: [organizationId, routePlanId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, routePlanId, position])
+  @@map("route_stops")
+}
+
+model FuelRecord {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  vehicleId      String       @db.Uuid
+  litres         Decimal      @db.Decimal(12, 3)
+  totalCost      Decimal      @db.Decimal(14, 2)
+  currency       String       @default("INR") @db.VarChar(3)
+  odometerKm     Decimal?     @db.Decimal(12, 2)
+  recordedAt     DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  vehicle        Vehicle      @relation(fields: [organizationId, vehicleId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, vehicleId, recordedAt])
+  @@map("fuel_records")
+}
+
+model Expense {
+  id             String          @id @default(uuid()) @db.Uuid
+  organizationId String          @db.Uuid
+  vehicleId      String?         @db.Uuid
+  category       ExpenseCategory
+  description    String?
+  amount         Decimal         @db.Decimal(14, 2)
+  currency       String          @default("INR") @db.VarChar(3)
+  incurredAt     DateTime        @default(now())
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  vehicle        Vehicle?        @relation(fields: [organizationId, vehicleId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, incurredAt])
+  @@index([organizationId, vehicleId])
+  @@map("expenses")
+}
+
+model MaintenanceRecord {
+  id             String            @id @default(uuid()) @db.Uuid
+  organizationId String            @db.Uuid
+  vehicleId      String            @db.Uuid
+  description    String
+  status         MaintenanceStatus @default(SCHEDULED)
+  scheduledAt    DateTime?
+  completedAt    DateTime?
+  cost           Decimal?          @db.Decimal(14, 2)
+  currency       String            @default("INR") @db.VarChar(3)
+  createdAt      DateTime          @default(now())
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  vehicle        Vehicle           @relation(fields: [organizationId, vehicleId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, vehicleId, status])
+  @@map("maintenance_records")
+}
+
+model WorkflowRun {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  name           String
+  status         RunStatus    @default(QUEUED)
+  input          Json?
+  output         Json?
+  error          String?
+  createdAt      DateTime     @default(now())
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  agentRuns      AgentRun[]
+  approvals      Approval[]
+
+  @@unique([organizationId, id])
+  @@index([organizationId, status, createdAt])
+  @@map("workflow_runs")
+}
+
+model AgentRun {
+  id             String       @id @default(uuid()) @db.Uuid
+  organizationId String       @db.Uuid
+  workflowRunId  String?      @db.Uuid
+  agentName      String
+  status         RunStatus    @default(QUEUED)
+  input          Json?
+  output         Json?
+  error          String?
+  createdAt      DateTime     @default(now())
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  workflowRun    WorkflowRun? @relation(fields: [organizationId, workflowRunId], references: [organizationId, id], onDelete: Restrict)
+  predictions    Prediction[]
+
+  @@unique([organizationId, id])
+  @@index([organizationId, workflowRunId])
+  @@index([organizationId, status, createdAt])
+  @@map("agent_runs")
+}
+
+model Prediction {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String         @db.Uuid
+  agentRunId     String?        @db.Uuid
+  shipmentId     String?        @db.Uuid
+  vehicleId      String?        @db.Uuid
+  kind           PredictionKind
+  confidence     Decimal?       @db.Decimal(5, 4)
+  payload        Json
+  createdAt      DateTime       @default(now())
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  agentRun       AgentRun?      @relation(fields: [organizationId, agentRunId], references: [organizationId, id], onDelete: Restrict)
+  shipment       Shipment?      @relation(fields: [organizationId, shipmentId], references: [organizationId, id], onDelete: Restrict)
+  vehicle        Vehicle?       @relation(fields: [organizationId, vehicleId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, kind, createdAt])
+  @@index([organizationId, agentRunId])
+  @@index([organizationId, shipmentId])
+  @@index([organizationId, vehicleId])
+  @@map("predictions")
+}
+
+model Approval {
+  id             String              @id @default(uuid()) @db.Uuid
+  organizationId String              @db.Uuid
+  workflowRunId  String?             @db.Uuid
+  decidedById    String?             @db.Uuid
+  title          String
+  actionType     String
+  payload        Json
+  status         ApprovalStatus      @default(PENDING)
+  decisionNote   String?
+  createdAt      DateTime            @default(now())
+  decidedAt      DateTime?
+  organization   Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  workflowRun    WorkflowRun?        @relation(fields: [organizationId, workflowRunId], references: [organizationId, id], onDelete: Restrict)
+  decidedBy      OrganizationMember? @relation(fields: [organizationId, decidedById], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, workflowRunId])
+  @@index([organizationId, decidedById])
+  @@map("approvals")
+}
+
+model Notification {
+  id             String               @id @default(uuid()) @db.Uuid
+  organizationId String               @db.Uuid
+  recipientId    String               @db.Uuid
+  title          String
+  message        String
+  severity       NotificationSeverity @default(INFO)
+  readAt         DateTime?
+  createdAt      DateTime             @default(now())
+  organization   Organization         @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  recipient      OrganizationMember   @relation(fields: [organizationId, recipientId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, recipientId, readAt, createdAt])
+  @@map("notifications")
+}
+
+model AuditLog {
+  id             String              @id @default(uuid()) @db.Uuid
+  organizationId String              @db.Uuid
+  actorId        String?             @db.Uuid
+  action         String
+  resourceType   String
+  resourceId     String?
+  metadata       Json?
+  occurredAt     DateTime            @default(now())
+  organization   Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  actor          OrganizationMember? @relation(fields: [organizationId, actorId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, occurredAt])
+  @@index([organizationId, actorId])
+  @@map("audit_logs")
+}
+
+model Report {
+  id             String              @id @default(uuid()) @db.Uuid
+  organizationId String              @db.Uuid
+  requestedById  String?             @db.Uuid
+  kind           String
+  status         RunStatus           @default(QUEUED)
+  parameters     Json?
+  storageKey     String?
+  createdAt      DateTime            @default(now())
+  finishedAt     DateTime?
+  organization   Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  requestedBy    OrganizationMember? @relation(fields: [organizationId, requestedById], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, requestedById])
+  @@map("reports")
+}

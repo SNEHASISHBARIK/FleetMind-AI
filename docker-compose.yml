@@ -1,0 +1,103 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: fleetmind-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fleetmind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env}
+      POSTGRES_DB: fleetmind
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fleetmind -d fleetmind"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: fleetmind-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: fleetmind-ai-service
+    restart: unless-stopped
+    env_file:
+      - ./ai-service/.env
+    environment:
+      FLEETMIND_AI_PORT: 8002
+    volumes:
+      - ${HOME}/.fleetmind-ai:/root/.fleetmind-ai:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib,urllib.request; k=pathlib.Path('/root/.fleetmind-ai/command-bridge.key').read_text().strip(); r=urllib.request.Request('http://127.0.0.1:8002/health',headers={'Authorization':'Bearer '+k}); urllib.request.urlopen(r,timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: fleetmind-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 5000
+      CLIENT_URL: http://localhost:5174
+      AUTH_ALLOWED_ORIGINS: http://localhost:5174
+      TRACKING_ALLOWED_ORIGINS: http://localhost:5174
+      DATABASE_URL: postgresql://fleetmind:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env}@postgres:5432/fleetmind?schema=public
+      REDIS_URL: redis://redis:6379
+      FLEETMIND_AI_HOST: ai-service
+      FLEETMIND_AI_PORT: 8002
+    volumes:
+      - ${HOME}/.fleetmind-ai:/root/.fleetmind-ai:ro
+    ports:
+      - "127.0.0.1:5001:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: fleetmind-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5174:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:

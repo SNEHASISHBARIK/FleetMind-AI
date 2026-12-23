@@ -1,0 +1,22 @@
+import { Router } from 'express';
+import { authenticate } from '../middleware/authMiddleware.js';
+import { tenantMiddleware } from '../middleware/tenantMiddleware.js';
+import { requireRoles } from '../middleware/roleMiddleware.js';
+import { ROLES } from '../constants/roles.js';
+import * as controller from '../controllers/shipmentController.js';
+const router = Router();
+const read = requireRoles(ROLES.OWNER, ROLES.ADMIN, ROLES.MANAGER, ROLES.DISPATCHER, ROLES.VIEWER);
+const operate = requireRoles(ROLES.OWNER, ROLES.ADMIN, ROLES.MANAGER, ROLES.DISPATCHER);
+router.use((req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
+router.use(authenticate, tenantMiddleware);
+router.get('/', read, controller.list);
+router.get('/:id/dispatch-options', operate, controller.options);
+router.get('/:id', read, controller.get);
+router.post('/', operate, controller.create);
+router.patch('/:id', operate, controller.update);
+router.post('/:id/dispatch', operate, controller.dispatch);
+router.patch('/:id/status', operate, controller.transition);
+export default router;

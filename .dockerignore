@@ -1,0 +1,102 @@
+# Docker reads the ignore file at the root of the selected build context.
+**/.git
+**/.idea
+**/.vscode
+**/.DS_Store
+**/Thumbs.db
+**/*.swp
+**/*.swo
+**/*~
+
+# Local credentials and configuration
+**/.env
+**/.env.*
+**/*.env
+**/.fleetmind-ai
+**/.aws
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/.npmrc
+**/.pypirc
+
+# Local dependencies, builds, logs and test output
+**/node_modules
+**/.venv
+**/venv
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/dist
+**/build
+**/generated
+**/.cache
+**/coverage
+**/.nyc_output
+**/.coverage
+**/.coverage.*
+**/htmlcov
+**/logs
+**/*.log
+**/*.log.*
+
+# Backups and local database files
+**/backups
+**/ui-backup.*
+**/*.backup
+**/*.bak
+**/*.dump
+**/*.sql
+**/*.sql.gz
+**/*.sql.gz
+**/*.sqlite
+**/*.sqlite3
+**/*.sqlite*-wal
+**/*.sqlite*-shm
+**/dump.rdb
+**/appendonlydir
+
+# Node tooling
+**/.npm
+**/.pnpm-store
+**/.eslintcache
+**/*.tsbuildinfo
+
+# Vite and browser tests
+**/.vite
+**/.vite-temp
+**/dist-ssr
+**/*.local
+**/playwright-report
+**/test-results
+
+# Prisma development databases and Swift build output
+**/.prisma
+**/*.db
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+**/.build
+**/.swiftpm
+
+# Python tooling and local model artifacts
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.ipynb_checkpoints
+**/.tox
+**/.nox
+**/*.egg-info
+**/.eggs
+**/*.pkl
+**/*.joblib
+
+# Local infrastructure data
+pgdata
+redis-data
+**/.terraform
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/*.tfvars.json

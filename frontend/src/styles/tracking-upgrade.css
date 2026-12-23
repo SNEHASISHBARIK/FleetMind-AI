@@ -1,0 +1,123 @@
+.fm-track-upgrade .tracking-grid {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+.fm-track-actions,
+.fm-track-map-toolbar,
+.fm-track-map-toolbar > div,
+.fm-track-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.fm-track-map-toolbar {
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.fm-track-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 99px;
+  padding: 6px 10px;
+  background: rgba(87, 137, 211, 0.13);
+  font-size: 0.77rem;
+}
+.fm-track-map-toolbar button[aria-pressed='true'] {
+  background: rgba(62, 123, 226, 0.18);
+  font-weight: 650;
+}
+.fm-track-map {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.fm-track-mapbox,
+.fm-tracking-plot {
+  width: 100%;
+  height: 440px;
+  display: block;
+}
+.fm-track-map-loading {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #fff;
+  color: #233b55;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.fm-track-map-marker {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #3979ed;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px #20304050;
+}
+.fm-track-legend {
+  gap: 14px;
+  margin: 10px 0;
+  font-size: 0.78rem;
+}
+.fm-track-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fm-track-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.fm-track-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.fm-track-info > div {
+  display: grid;
+  gap: 6px;
+  border: 1px solid rgba(100, 130, 175, 0.18);
+  border-radius: 10px;
+  padding: 11px;
+  overflow-wrap: anywhere;
+}
+.fm-track-info small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+.fm-track-info strong {
+  font-size: 0.95rem;
+}
+.fm-track-upgrade .tracking-select select {
+  min-width: 0;
+  max-width: 100%;
+}
+.fm-track-upgrade .tracking-select small {
+  font-size: 12px;
+  display: block;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+@media (max-width: 1000px) {
+  .fm-track-upgrade .tracking-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .fm-track-mapbox,
+  .fm-tracking-plot {
+    height: 325px;
+  }
+}

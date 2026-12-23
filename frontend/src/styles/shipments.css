@@ -1,0 +1,25 @@
+.shipment-reference {
+  overflow-wrap: anywhere;
+  display: block;
+  max-width: 180px;
+}
+.shipment-form {
+  max-height: 90vh;
+  overflow: auto;
+}
+.shipment-page .vehicle-status[data-status='Delivered'] {
+  background: #36c4ac22;
+  color: #168875;
+}
+.shipment-page .vehicle-status[data-status='In Transit'] {
+  background: #5485ef22;
+  color: #5485ef;
+}
+.shipment-page .vehicle-status[data-status='Delayed'] {
+  background: #f4b45430;
+  color: var(--ink);
+}
+.shipment-page .vehicle-status[data-status='Cancelled'] {
+  background: #f36b7722;
+  color: #e35b70;
+}
