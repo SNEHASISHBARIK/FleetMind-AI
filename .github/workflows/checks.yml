@@ -10,8 +10,9 @@ jobs:
       POSTGRES_PASSWORD: ci_config_validation_only
       DATABASE_URL: postgresql://fleetmind:ci_config_validation_only@127.0.0.1:5432/fleetmind
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+      - uses: actions/setup-python@v7
         with:
           node-version: '22'
           cache: npm
